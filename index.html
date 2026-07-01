@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#281b68" />
+  <title>Count Quest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand" aria-label="Count Quest">
+        <span class="brand-orbit" aria-hidden="true">✦</span>
+        <div><span>COUNT</span><strong>QUEST</strong></div>
+      </div>
+      <div class="score-card" aria-live="polite">
+        <span class="score-label">QUEST SCORE</span>
+        <span class="score-number"><strong id="score">0</strong><span>/ 20</span></span>
+      </div>
+    </header>
+
+    <section class="play-card" id="playCard" aria-labelledby="prompt">
+      <div class="prompt-wrap">
+        <span class="sparkle left" aria-hidden="true">✦</span>
+        <div>
+          <p class="eyebrow">LOOK • COUNT • CHOOSE</p>
+          <h1 id="prompt">How many <span id="objectName">apples</span>?</h1>
+        </div>
+        <span class="sparkle right" aria-hidden="true">✦</span>
+      </div>
+
+      <div class="object-stage" id="objectStage" aria-label="Objects to count"></div>
+
+      <div class="answer-section">
+        <p id="helperText">Tap the right number!</p>
+        <div class="answers" id="answers"></div>
+      </div>
+
+      <div class="feedback" id="feedback" role="status" aria-live="assertive"></div>
+
+      <div class="progress-wrap" aria-label="Quest progress">
+        <div class="progress-labels"><span>YOUR QUEST</span><span id="progressText">0 of 20</span></div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"><span class="runner">★</span></div></div>
+      </div>
+    </section>
+  </main>
+
+  <section class="victory" id="victory" hidden aria-labelledby="victoryTitle">
+    <div class="confetti" id="confetti" aria-hidden="true"></div>
+    <div class="victory-card">
+      <p class="victory-kicker">QUEST COMPLETE!</p>
+      <h2 id="victoryTitle">You’re a Counting Hero!</h2>
+      <p>You counted 20 sets. Your mystery hero has arrived!</p>
+      <div class="reward-frame">
+        <div class="reward-rays" aria-hidden="true"></div>
+        <img id="rewardImage" alt="Your mystery elemental ninja toy hero reward" />
+      </div>
+      <h3 id="heroName">The Fire Hero</h3>
+      <button class="play-again" id="playAgain">PLAY AGAIN <span aria-hidden="true">↻</span></button>
+    </div>
+  </section>
+
+  <script src="game.js"></script>
+</body>
+</html>
